@@ -1,0 +1,54 @@
+name: Ops - AI Issue & Support Ticket Triage
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  models: read
+
+jobs:
+  triage-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build safe issue payload and run triage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            INPUT_FILE="github-actions-automations/issue_triage/sample_issue.json"
+          else
+            python - <<'PY'
+          import json, os
+          payload = {
+              "title": os.environ.get("ISSUE_TITLE", ""),
+              "body": os.environ.get("ISSUE_BODY", ""),
+              "existing_titles": [],
+          }
+          with open("issue_payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          PY
+            INPUT_FILE="issue_payload.json"
+          fi
+          python github-actions-automations/issue_triage/triage.py \
+            --input "$INPUT_FILE" \
+            --output-json triage_result.json \
+            --output-md triage_result.md
+          cat triage_result.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post triage comment on issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file triage_result.md

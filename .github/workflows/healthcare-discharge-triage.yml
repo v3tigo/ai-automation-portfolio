@@ -1,0 +1,38 @@
+name: Healthcare - Discharge & Referral Readiness Gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      note_file:
+        description: "Path to de-identified or synthetic clinical note file"
+        required: false
+        default: "github-actions-automations/healthcare_discharge_triage/sample_referral.txt"
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PHI redaction, red-flag screening & readiness check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTE_FILE: ${{ inputs.note_file || 'github-actions-automations/healthcare_discharge_triage/sample_referral.txt' }}
+        run: |
+          python github-actions-automations/healthcare_discharge_triage/triage.py \
+            --input "$NOTE_FILE" \
+            --output-json discharge_report.json \
+            --output-md discharge_report.md
+          cat discharge_report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: healthcare-readiness-report
+          path: |
+            discharge_report.json
+            discharge_report.md

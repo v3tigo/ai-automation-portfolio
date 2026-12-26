@@ -24,6 +24,12 @@ Make, Make AI Toolkit, RSS, Gmail. Built with AI assistance. Jobs from [We Work 
 3. Filter: answer starts with `YES`.
 4. Gmail: send the title, reason and listing link.
 
+## Demo (Sample Input & AI Filter Output)
+**Sample RSS Item:**
+- Title: `Senior Frontend Engineer (React, TypeScript)`
+- Prompt output: `NO — Role focuses on senior React/TypeScript frontend engineering; skills profile targets Python/AI workflow automation.` (Filtered out)
+- Replay with filter bypassed: `Gmail alert sent with title, 1-line reason, and listing URL.`
+
 ## Testing
 - AI judged 5 live posts, all NO; manual review agreed.
 - Email delivery tested by replaying the run with the filter temporarily removed.

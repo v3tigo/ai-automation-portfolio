@@ -1,0 +1,26 @@
+Patient Name: Jane Doe
+DOB: 1968-04-12
+MRN: MRN-884210
+Phone: (555) 234-8910
+Email: jane.doe.synthetic@example.com
+Address: 742 Evergreen Terrace, Springfield
+
+Assessment / Diagnosis:
+Community-acquired pneumonia, clinically improving on oral antibiotics; history of mild persistent asthma.
+
+Medications:
+- Amoxicillin-clavulanate 875/125 mg PO BID for 5 remaining days
+- Albuterol HFA inhaler 2 puffs q6h PRN wheezing
+
+Allergies:
+NKDA (No Known Drug Allergies)
+
+Clinical Note:
+Patient reports mild residual cough, afebrile for 36 hours, SpO2 96% on room air.
+However, patient mentioned new intermittent chest pain when climbing stairs this morning that requires clinician review before final discharge clearance.
+
+Follow-up:
+Return to primary care clinic in 5 days for repeat chest exam.
+
+Return Precautions:
+Seek immediate care in the ER if fever > 38.5 C, worsening shortness of breath, or persistent chest pain occurs.

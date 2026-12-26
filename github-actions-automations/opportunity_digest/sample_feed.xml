@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Remote Automation &amp; AI Jobs</title>
+    <item>
+      <guid>opp-101</guid>
+      <title>Healthcare AI Workflow Engineer (Python + GitHub Actions)</title>
+      <link>https://example.com/jobs/101</link>
+      <description>Build automated clinical intake and prior-auth API workflows in Python with GitHub Actions CI.</description>
+    </item>
+    <item>
+      <guid>opp-102</guid>
+      <title>AI Automation Specialist - Webhook &amp; CRM Pipelines</title>
+      <link>https://example.com/jobs/102</link>
+      <description>Design n8n, Make, and Python webhook automation systems for B2B operations.</description>
+    </item>
+    <item>
+      <guid>opp-103</guid>
+      <title>Senior Graphic Designer (Print &amp; Packaging)</title>
+      <link>https://example.com/jobs/103</link>
+      <description>Create print brochures and retail packaging layouts in Adobe Illustrator.</description>
+    </item>
+  </channel>
+</rss>

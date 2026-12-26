@@ -30,6 +30,23 @@ Client name, phone, channel, matter type, one-line summary, urgent, consent.
 
 Keep webhook URLs, sheet IDs and account details out of this repository.
 
+## Demo (Synthetic Test Run)
+**Sample Tally Webhook Payload:**
+```json
+{
+  "client_name": "Alex Rivera (Test)",
+  "phone": "+1-555-0142",
+  "channel": "WhatsApp",
+  "matter_type": "Contract Review",
+  "summary": "Needs NDA review before Friday signing",
+  "urgent": "Yes",
+  "consent": "Yes"
+}
+```
+**Resulting Sheet Row & Gmail Alert:**
+- Sheet row appended with `Status: New` and `valueInputOption=RAW`.
+- Email sent to intake lead with `https://wa.me/15550142` quick-reply link.
+
 ## Testing
 - End-to-end submission: passed.
 - Found and fixed: `400 INVALID_ARGUMENT`, `valueInputOption` missing on the Sheets step.

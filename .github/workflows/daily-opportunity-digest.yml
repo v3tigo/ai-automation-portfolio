@@ -1,0 +1,54 @@
+name: Business - Daily Opportunity & Lead Digest
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      feed_url:
+        description: "Optional RSS feed URL (leave blank to use sample_feed.xml)"
+        required: false
+        default: ""
+      min_score:
+        description: "Minimum ICP fit score (0-100)"
+        required: false
+        default: "25"
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Score opportunities and build digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FEED_URL: ${{ inputs.feed_url }}
+          MIN_SCORE: ${{ inputs.min_score || '25' }}
+        run: |
+          if [ -n "$FEED_URL" ]; then
+            python github-actions-automations/opportunity_digest/digest.py \
+              --feed-url "$FEED_URL" \
+              --min-score "$MIN_SCORE" \
+              --output-json digest.json \
+              --output-md digest.md
+          else
+            python github-actions-automations/opportunity_digest/digest.py \
+              --feed-file github-actions-automations/opportunity_digest/sample_feed.xml \
+              --min-score "$MIN_SCORE" \
+              --output-json digest.json \
+              --output-md digest.md
+          fi
+          cat digest.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-opportunity-digest
+          path: |
+            digest.json
+            digest.md

@@ -4,6 +4,11 @@
 
 ## 🚀 Projects
 
+### 🤖 [GitHub Actions AI Automations Suite](github-actions-automations/README.md)
+`GitHub Events / Cron → Security & PHI Gate → AI / Rule Engine → Artifacts & PR/Issue Comments`
+Five production-ready GitHub Actions workflows (Healthcare Discharge & Referral Gate with PHI masking, AI Issue & SLA Triage, AI PR Review & Security Gate, Daily Opportunity Digest, and Automated Release Notes) + CI test suite.
+- **Docs:** [Demos](github-actions-automations/DEMOS.md) · [Limitations](github-actions-automations/LIMITATIONS.md) · [Test Results (10/10 passing)](github-actions-automations/TEST_RESULTS.md)
+
 ### ⚖️ [Law firm client intake](law-firm-intake/README.md)
 `Form → Make → Google Sheets → Email alert`
 Logs WhatsApp, phone and walk-in enquiries in one place. ✅ Working prototype

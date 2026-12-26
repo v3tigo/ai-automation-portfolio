@@ -1,0 +1,6 @@
+[
+  {"sha": "a1b2c3d", "message": "feat: add healthcare discharge readiness checker with PHI masking"},
+  {"sha": "b2c3d4e", "message": "security: block hardcoded API keys in PR review gate"},
+  {"sha": "c3d4e5f", "message": "fix: handle missing tax field in webhook triage"},
+  {"sha": "d4e5f6a", "message": "docs: add limitations and test results for all workflows"}
+]
