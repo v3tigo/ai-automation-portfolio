@@ -2,12 +2,6 @@
 
 > Turning repetitive admin into reliable workflows. Built by a final-year medical student.
 
-![Make](https://img.shields.io/badge/Make-6D00CC?logo=make&logoColor=white)
-![Tally](https://img.shields.io/badge/Tally-000000?logo=tally&logoColor=white)
-![Google Sheets](https://img.shields.io/badge/Google%20Sheets-34A853?logo=googlesheets&logoColor=white)
-![Gmail](https://img.shields.io/badge/Gmail-EA4335?logo=gmail&logoColor=white)
-![RSS](https://img.shields.io/badge/RSS-FFA500?logo=rss&logoColor=white)
-
 ## 🚀 Projects
 
 ### ⚖️ [Law firm client intake](law-firm-intake/README.md)
@@ -18,15 +12,33 @@ Logs WhatsApp, phone and walk-in enquiries in one place. ✅ Working prototype
 `RSS → AI filter → Email`
 Screens a job feed and emails only matches. ✅ Working prototype
 
+### 🧠 [RAG knowledge-base assistant & eval harness](https://github.com/v3tigo/rag-eval-pipeline)
+`Markdown docs → BM25 retrieval → cited answers → CI quality gate`
+Answers from source documents only, with citation checks and an automated pass-rate gate in GitHub Actions.
+
+### 🧾 [PDF invoice processor](https://github.com/v3tigo/pdf-invoice-processor)
+`Invoice PDFs → structured data → checks → CSV/JSON`
+Checks subtotal + tax = total, flags duplicate invoice numbers and approvals over $1,000.
+
+### 📈 [Lead enrichment & outreach](https://github.com/v3tigo/lead-enrichment-pipeline)
+`Lead CSV → website scrape → ICP score → outreach drafts`
+Scores leads 0–100 and drafts personalised outreach, exported via GitHub Actions.
+
+### 🏥 [Clinic patient intake triage](https://github.com/v3tigo/clinic-patient-intake-ai)
+`Intake → PHI masking → red-flag escalation → clinician note`
+Decision-support prototype only, not a medical device. Masks identifiers before any external LLM call.
+
+### 📝 [Clinical SOAP notes](https://github.com/v3tigo/clinical-soap-notes-ai)
+`Transcript → SOAP note → patient summary`
+Always requires clinician sign-off. Decision-support prototype only.
+
 ## 🏗️ Flagship in planning: Client Operations System
-Grows the law firm intake into a fuller system.
 - [ ] Daily follow-up of new enquiries
 - [ ] Failure alerts
 - [ ] Duplicate detection
 - [ ] AI enquiry summary with human review
-- [ ] Simple activity dashboard
 
 ## 🧭 How I build
 **Problem → Design → Build → Test → Document limits**
 
-Test data only. No secrets in the repository.
+Test data only. No secrets in the repository. Healthcare projects are prototypes with clinician review, not clinical tools.
