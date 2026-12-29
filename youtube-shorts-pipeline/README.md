@@ -1,49 +1,55 @@
-# YouTube Shorts Pipeline (prototype)
+# YouTube Shorts Pipeline
+
+A Telegram-controlled pipeline that turns a topic into a captioned vertical video, with human approval at each step.
 
 ## Problem
-Producing short explainer videos by hand (voice, visuals, captions, editing) is slow.
+Producing short explainer videos by hand (script, voice, visuals, captions, editing) is slow.
 
 ## Workflow
 ```mermaid
 flowchart LR
-A[Script form] --> B[Render: voice, captions, video] --> C{Human review}
-C -->|approve| D[outputs/approved]
-C -->|reject| E[outputs/rejected]
+S[n8n schedule] --> T[Telegram: start?] --> G[Gemini script] --> A{Approve script}
+A --> I[Images: Cloudflare FLUX or sent by you] --> B{Approve images}
+B --> R[Render: Kokoro voice, captions, FFmpeg] --> V{Approve video}
+V --> L[Saved and logged]
 ```
-Every decision is logged to `outputs/log.csv`.
+
+## Features
+- Script drafting, with edit or regenerate from your phone
+- Generated or manually sent images; redo or replace any one
+- AI voiceover, camera movement, crossfades, word-highlight captions
+- Only your Telegram chat ID can control the bot
+- Decisions logged to `outputs/log.csv`
 
 ## Stack
-n8n (self-hosted), Python, Kokoro TTS, Pillow, FFmpeg. No API keys.
+n8n (self-hosted), Python, Gemini API, Cloudflare Workers AI, Telegram Bot API, Kokoro TTS, Pillow, FFmpeg.
 
 ## Setup (Windows)
 1. Install Node.js 24, Python 3.12 and FFmpeg.
-2. Put `pipeline.py` and `visuals.py` in `C:/youtube`.
-3. `py -3.12 -m pip install kokoro-onnx soundfile pillow numpy`
-4. PowerShell: `$env:NODES_EXCLUDE="[]"; n8n start`
-5. In n8n, import `workflow.json`, then publish it.
-6. Open the Script Form URL, paste a script, wait for the review page.
+2. Copy this folder to `C:/youtube`.
+3. `py -3.12 -m pip install kokoro-onnx soundfile pillow numpy requests`
+4. Copy `config.example.json` to `config.json` and fill it in. Never commit it.
+5. `py -3.12 bot.py chatid` prints your chat ID.
+6. Test with `py -3.12 bot.py`.
+7. PowerShell: `$env:NODES_EXCLUDE="[]"; n8n start`. Import `video_bot.json` and publish.
 
-Voice model files download automatically on first run.
-
-## Script format
-One caption per line, optionally `scene|caption`. Scenes: throat, clock, alarm, bp_down, bp_up, pen, three, open, warn, call. Maximum 150 words.
-
-## Environment variables
-`NODES_EXCLUDE="[]"` enables the Execute Command node. Run n8n on localhost only.
+## Configuration
+`telegram_token`, `chat_id`, `gemini_key`, and optionally `cloudflare_account_id` and `cloudflare_token`. `NODES_EXCLUDE="[]"` enables the Execute Command node; keep n8n on localhost.
 
 ## Test results
-Tested on Linux with n8n 2.49.9 and Node 24: approve and reject paths moved files and logged correctly; a 200-word script stopped with an error and produced no video; a script containing quotes and `$(...)` rendered without breaking the command.
-
-Not tested: Windows.
+- Full bot flow (start, script, images, redo, video, approval) passed on Linux against **mock** Telegram, Gemini and Cloudflare services.
+- The earlier form workflow (`workflow.json`) was tested in n8n on Linux and has rendered a video on Windows.
+- Not yet tested: the bot with the real services, or the schedule over time.
 
 ## Demo
 Not yet uploaded.
 
 ## Limitations
-- You write or paste the script; no trend research or AI writing yet.
-- No automated fact check, upload, comment replies or analytics.
-- Errors appear in the n8n execution log, with no alert.
-- n8n can still list a finished run as waiting.
-- Animations are basic placeholders (see `visuals.py`).
-- `make_video.py` is the earlier single-script prototype.
+- The laptop must be on and running n8n.
+- No automatic posting or analytics.
+- Caption timing is estimated.
+- AI scripts and medical images can be wrong; check every one.
 - Educational content, not medical advice.
+
+## Next
+Real-service test, demo video, better illustrations.
