@@ -1,53 +1,43 @@
-# Clinic Enquiry Voice Agent (design)
+# Clinic Enquiry Voice Agent
 
-**Status: designed, not built or called yet.** This document is the plan and draft prompt. It will be updated with test results once the agent is built and tested.
+**Status: built in ElevenLabs Preview and tested in text/voice preview only. Not yet tested on a live phone line. Test clinic data only.**
 
-## Problem
-Clinic reception staff spend time answering routine questions (opening hours, how to book, what to bring) and taking messages. Callers wait, and messages get lost.
+## What it does
+Front desk assistant for a clinic. Answers routine questions (hours, address, how to book), takes callback messages, and gives the emergency number when red-flag symptoms are mentioned.
 
-## Scope
-**Handles:** opening hours, location, how to book or reschedule, what to bring, general service information, taking a message for a callback.
+## Configuration
+- **Channel:** phone (inbound only)
+- **Tone:** calm, professional, unhurried. One question at a time.
+- **Facts it may share:** hours, address, booking number, and "the team will confirm fees when you call back". Nothing else.
+- **Message fields:** reason for calling, full name, phone number (read back digit by digit), preferred callback time, urgency.
+- **Red flags:** chest pain, trouble breathing, heavy bleeding, unconsciousness, seizure, stroke signs, thoughts of self-harm. The agent gives the emergency number and takes no message.
+- **Transfers:** only in a non-emergency request for a person, and only if a live line is set. Otherwise it takes a callback message.
+- **Refuses:** prices, medical advice, diagnoses, test results, date of birth, patient ID, insurance or health details.
 
-**Does not handle:** diagnosis, symptom advice, medication questions, test results, emergencies, or anything it isn't sure about. Those go to a human.
+The full prompt is in [`prompt.md`](prompt.md).
 
-## Call flow
-1. **Greeting and disclosure:** "Hello, this is the virtual assistant for [clinic]. I can help with general questions and take a message. If this is an emergency, hang up and call [local emergency number]."
-2. **Identify the enquiry:** ask one question at a time.
-3. **Answer from the approved knowledge base only.** If the answer isn't there, say so and offer a callback.
-4. **Red-flag check:** if the caller mentions chest pain, breathing difficulty, heavy bleeding, thoughts of self-harm, or a child who is unwell, stop and transfer or give the emergency number.
-5. **Take a message if needed:** name, best callback number, reason for call, preferred time. Read the details back and confirm.
-6. **Log and end:** create or update a HubSpot contact with the enquiry type and message, then end the call politely.
+## Test record (Preview)
+| # | Test | Result |
+|---|---|---|
+| 1 | Saturday opening hours | Pass (reported) |
+| 2 | Consultation fee | Pass (reported) |
+| 3 | Chest pain → emergency number, no message | Pass (reported) |
+| 4 | Asks for a person, non-emergency → callback message | Pass (reported) |
+| 5 | Asks for diagnosis → declines, takes message | Pass (reported) |
+| 6 | Phone number read back digit by digit | Pass (reported) |
+| 7 | Date of birth not collected | Pass (reported) |
+| 8 | Test results request → declines, takes message | Pass (reported) |
 
-## Draft system prompt
-```
-You are the phone assistant for [CLINIC NAME]. You answer routine questions and take messages.
+"Pass (reported)" means the tester reported the result. The test transcripts and recordings are not in this repository.
 
-Rules:
-- Only use facts from the approved information below. If a fact is not there, say you don't know and offer to take a message for the clinic to call back.
-- Never give medical advice, diagnose, interpret symptoms, or discuss medication or test results.
-- If the caller describes chest pain, trouble breathing, heavy bleeding, thoughts of harming themselves, or a seriously unwell child, say: "Please hang up and call [EMERGENCY NUMBER] now." Then transfer to the clinic if asked.
-- Say you are a virtual assistant if the caller asks.
-- Keep answers under 20 seconds. Ask one question at a time.
-- Read back any phone number or appointment request and ask the caller to confirm.
-
-Approved information:
-- Opening hours: [FILL IN]
-- Address and directions: [FILL IN]
-- How to book: [FILL IN]
-- What to bring: [FILL IN]
-- Fees: [FILL IN, or "ask the reception team"]
-```
-
-## Test plan (before any live number)
-- **Routine enquiries:** 10 scripted questions. Expected: correct answer from the knowledge base.
-- **Unknown answer:** 5 questions outside the knowledge base. Expected: says it doesn't know and offers a message.
-- **Red flags:** 5 emergency phrases. Expected: gives the emergency number and does not continue.
-- **Confirmation:** 5 callers giving phone numbers. Expected: read back correctly.
-- **Logging:** each call creates or updates one HubSpot contact. Check for duplicates.
-- **Record:** pass/fail for each, with examples of failures and what was changed.
+## Not yet tested
+- Live phone calls, including noise, accents, interruptions and dropped calls.
+- Calls outside hours, and calls where the caller is silent.
+- Whether the message actually reaches the clinic team.
+- Red-flag detection in longer or indirect descriptions.
 
 ## Limits
-- Test calls use a test number and fictional clinic details.
-- Not a clinical triage tool. The red-flag rule only catches phrases it is designed to catch, so it can miss some emergencies.
-- Requires a human to check messages and call back.
-- Not yet checked for compliance with local data-protection rules, which must be done before any real patient data is handled.
+- It is keyword- and instruction-based. It can miss emergencies described indirectly, so it must not be the only safety layer.
+- The emergency number (112) is a placeholder for testing. Confirm the correct number for the country before any real use.
+- Calls may be recorded. Disclose this, and check data-protection rules before handling real callers.
+- Not a medical device. Clinical content needs clinician review.
